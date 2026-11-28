@@ -40,7 +40,7 @@ for name,accent in [('red',(255,115,120,255)),('orange',(255,174,82,255)),('gree
 (ASSETS/'tasktime-128.png').write_bytes((ICONS/'icon128.png').read_bytes())
 (ASSETS/'chrome.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#fff"/><path d="M32 2a30 30 0 0 1 26 15H32a15 15 0 0 0-13 22L6 17A30 30 0 0 1 32 2" fill="#ea4335"/><path d="M58 17a30 30 0 0 1-26 45l13-23a15 15 0 0 0-13-22" fill="#fbbc05"/><path d="M32 62A30 30 0 0 1 6 17l13 22a15 15 0 0 0 26 0" fill="#34a853"/><circle cx="32" cy="32" r="14" fill="#4285f4" stroke="white" stroke-width="3"/></svg>''',encoding='utf-8')
 (ASSETS/'opera.svg').write_text('''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="o" x2="0" y2="1"><stop stop-color="#ff344e"/><stop offset="1" stop-color="#bd0038"/></linearGradient></defs><path d="M32 2C14 2 3 15 3 32s11 30 29 30 29-13 29-30S50 2 32 2m0 9c9 0 15 9 15 21s-6 21-15 21-15-9-15-21 6-21 15-21" fill="url(#o)" fill-rule="evenodd"/></svg>''',encoding='utf-8')
-readme='''TaskTime 0.1.27 — BETA / ТЕСТОВА ВЕРСИЯ
+readme='''TaskTime 0.1.28 — BETA / ТЕСТОВА ВЕРСИЯ
 
 БЪЛГАРСКИ
 1. Разархивирай ZIP в постоянна папка.
@@ -92,12 +92,24 @@ app=ROOT/'dist'/'app.js'
 if app.exists():app.write_text(re.sub(r"const VERSION='[^']*'",f"const VERSION='{ver}'",app.read_text(encoding='utf-8'),count=1),encoding='utf-8')
 meta=[]
 for browser,url in [('Chrome','chrome://extensions'),('Opera','opera://extensions')]:
-    target=DOWNLOADS/f'tasktime-{browser.lower()}-0.1.27.zip'
+    target=DOWNLOADS/f'tasktime-{browser.lower()}-0.1.28.zip'
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as archive:
         for file in sorted(EXT.rglob('*')):
             if file.is_file(): archive.write(file,file.relative_to(EXT).as_posix())
         archive.writestr('INSTALL.txt',readme.format(browser=browser,url=url))
     meta.append({'browser':browser,'file':target.name,'bytes':target.stat().st_size,'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
+# Firefox: same code, manifest adjusted (background scripts instead of a service worker, gecko id and update URL, no offscreen).
+# This ZIP is uploaded to addons.mozilla.org (unlisted) for signing; the signed .xpi is then published on the site.
+fx=json.loads((EXT/'manifest.json').read_text(encoding='utf-8'))
+fx['background']={'scripts':['core.js','background.js']}
+fx['permissions']=[x for x in fx['permissions'] if x!='offscreen']
+fx['browser_specific_settings']={'gecko':{'id':'tasktime@xmrshadyx.github.io','strict_min_version':'142.0','update_url':'https://xmrshadyx.github.io/tasktime/updates.json','data_collection_permissions':{'required':['none']}}}
+fxver=fx['version'];target=DOWNLOADS/f'tasktime-firefox-{fxver}-unsigned.zip'
+with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as archive:
+    for file in sorted(EXT.rglob('*')):
+        if not file.is_file() or file.name in ('manifest.json','offscreen.html','offscreen.js'):continue
+        archive.write(file,file.relative_to(EXT).as_posix())
+    archive.writestr('manifest.json',json.dumps(fx,ensure_ascii=False,indent=1))
 (ROOT/'dist'/'version.json').write_text(json.dumps({'version':json.loads((EXT/'manifest.json').read_text(encoding='utf-8'))['version']}),encoding='utf-8')
 (DOWNLOADS/'checksums.json').write_text(json.dumps(meta,indent=2),encoding='utf-8')
 print(json.dumps(meta,indent=2))
