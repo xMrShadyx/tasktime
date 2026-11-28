@@ -83,7 +83,7 @@ function answer(s,id,value,now){const p=s.prompts.find(x=>x.id===id);if(!p)throw
  }else if(p.kind==='overtime'){
   if(!['overtime','finish'].includes(value))throw Error('Invalid answer');sh.overtime=value==='overtime';sh.endChoice=value;
   if(value==='finish'&&s.clock==='in')prompt(s,'reminder',{shift:sh.id,at:now});
- }else if(p.kind==='reminder'){if(s.clock==='in')throw Error('Clock Out in Ximble first')}
+ }else if(p.kind==='reminder'){/* dismissed: the shift still ends at the Clock Out in Ximble */}
  s.audit.push({at:now,kind:'answer',question:p.kind,eventAt:p.at,value});s.prompts=s.prompts.filter(x=>x.id!==id);
 }
 /* Manual shift correction. Working intervals are rebuilt as [start, end] minus the breaks, so totals stay consistent. */

@@ -55,3 +55,6 @@ test('Moderator-removed task is excluded automatically; Incorrect Player finishe
 assert.equal(s.tasks[0].status,'excluded');assert.equal(s.tasks[0].reason,'removed');
 event(s,'finish',20000,{tab:1,finishKind:'next',variant:'incorrect-player'});event(s,'task-observe',22000,{url:url('c'),tab:1});assert.equal(s.tasks[1].status,'completed');assert.equal(s.tasks[1].variant,'incorrect-player');
 assert.equal(C.stats(s,C.dateKey(start),C.dateKey(start)).find(r=>r.type==='ball').count,1)});
+test('Clock Out reminder can be dismissed while still clocked in; shift still ends at Clock Out',()=>{const H=3600e3;let s=C.fresh();event(s,'clock',0,{value:'in'});event(s,'answer',1000,{id:s.prompts.find(p=>p.kind==='plan').id,value:'21:00'});
+C.reduce(s,{kind:'tick',at:start+1.2*H});const o=s.prompts.find(p=>p.kind==='overtime');event(s,'answer',1.2*H,{id:o.id,value:'finish'});const r=s.prompts.find(p=>p.kind==='reminder');assert.ok(r);
+event(s,'answer',1.3*H,{id:r.id,value:'ok'});assert.equal(s.prompts.length,0);event(s,'clock',1.5*H,{value:'out'});assert.ok(s.prompts.some(p=>p.kind==='clock-out'))});

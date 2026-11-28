@@ -1,7 +1,7 @@
 /* Chrome/Opera run this as a service worker; Firefox loads core.js + background.js as background scripts. */
 const ext=globalThis.browser??globalThis.chrome;
 if(typeof TaskTime==='undefined'&&typeof importScripts==='function')importScripts('core.js');
-const BUILD='0.1.28'; // replaced by scripts/package-extension.py; tells the report which background code is really running
+const BUILD='0.1.29'; // replaced by scripts/package-extension.py; tells the report which background code is really running
 let queue=Promise.resolve();
 const read=async()=> (await ext.storage.local.get('tasktime')).tasktime||TaskTime.fresh();
 async function badge(s){
