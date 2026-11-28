@@ -1,0 +1,9 @@
+{
+  "addons": {
+    "tasktime@xmrshadyx.github.io": {
+      "updates": [
+        { "version": "0.1.28", "update_link": "https://xmrshadyx.github.io/tasktime/downloads/tasktime-firefox-0.1.28.xpi" }
+      ]
+    }
+  }
+}

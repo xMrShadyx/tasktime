@@ -28,6 +28,8 @@ TaskTime е добавка за **Google Chrome** и **Opera**, която те 
 
 ## Инсталиране
 
+**Firefox:** отвори [сайта](https://xmrshadyx.github.io/tasktime/#install) във Firefox → **„Добави“** до Firefox → **Allow** → **Add**. Добавката е подписана от Mozilla, инсталира се с един клик и Firefox я обновява сам. Стъпките по-долу са за **Chrome и Opera**.
+
 1. Свали файла за своя браузър от [сайта](https://xmrshadyx.github.io/tasktime/).
 2. Разархивирай го (десен бутон → **Extract All**) в постоянна папка, например `Documents\TaskTime`.
 3. Копирай в адресната лента `chrome://extensions` (или `opera://extensions` за Opera) и натисни Enter.
