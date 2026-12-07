@@ -58,3 +58,4 @@ assert.equal(C.stats(s,C.dateKey(start),C.dateKey(start)).find(r=>r.type==='ball
 test('Clock Out reminder can be dismissed while still clocked in; shift still ends at Clock Out',()=>{const H=3600e3;let s=C.fresh();event(s,'clock',0,{value:'in'});event(s,'answer',1000,{id:s.prompts.find(p=>p.kind==='plan').id,value:'21:00'});
 C.reduce(s,{kind:'tick',at:start+1.2*H});const o=s.prompts.find(p=>p.kind==='overtime');event(s,'answer',1.2*H,{id:o.id,value:'finish'});const r=s.prompts.find(p=>p.kind==='reminder');assert.ok(r);
 event(s,'answer',1.3*H,{id:r.id,value:'ok'});assert.equal(s.prompts.length,0);event(s,'clock',1.5*H,{value:'out'});assert.ok(s.prompts.some(p=>p.kind==='clock-out'))});
+test('Alert "always" option defaults off and is kept',()=>{assert.equal(C.alertSettings({}).always,false);assert.equal(C.alertSettings({alert:{always:true}}).always,true)});

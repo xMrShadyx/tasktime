@@ -124,8 +124,8 @@ const statKey=t=>t.type+(t.postQa?' · Post QA':'');
 function stats(s,from,to){const done=s.tasks.filter(t=>t.status==='completed'&&t.end&&dateKey(t.end)>=from&&dateKey(t.end)<=to);
  const base=[...new Set([...TYPES,...extraOf(s).types,'other'])];const keys=[];for(const k of base){keys.push(k);if(done.some(t=>t.postQa&&t.type===k))keys.push(k+' · Post QA')}
  return keys.map(type=>{const values=done.filter(t=>statKey(t)===type).map(t=>t.observedMs);const total=values.reduce((a,b)=>a+b,0);return {type,count:values.length,total,min:values.length?Math.min(...values):null,max:values.length?Math.max(...values):null,avg:values.length?total/values.length:null}})}
-const ALERT={sound:true,volume:0.6,notify:false};
-function alertSettings(s){const a={...ALERT,...(s.alert||{})};return {sound:!!a.sound,volume:Math.max(0,Math.min(1,Number(a.volume)||0)),notify:!!a.notify}}
+const ALERT={sound:true,volume:0.6,notify:false,always:false};
+function alertSettings(s){const a={...ALERT,...(s.alert||{})};return {sound:!!a.sound,volume:Math.max(0,Math.min(1,Number(a.volume)||0)),notify:!!a.notify,always:!!a.always}}
 const TIPS={postQaChunks:true};
 function tipsSettings(s){const t={...TIPS,...(s?.tips||{})};return {postQaChunks:!!t.postQaChunks}}
 const api={repairShifts,cleanSchedule,plansForDate,mergeXimble,planForDate,planForTime,compareShift,missedPlans,editShift,alertSettings,tipsSettings,TYPES,LEAGUES,PAGES,extraOf,cleanList,fresh,reduce,taskFromURL,planTime,dateKey,stats};if(typeof module!=='undefined')module.exports=api;root.TaskTime=api;

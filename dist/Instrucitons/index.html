@@ -1,6 +1,6 @@
 <!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskTime — Ръководство</title><meta name="description" content="Пълно ръководство за TaskTime: инсталиране, първоначална настройка, работа през смяната, сигнали, Post QA, график от Ximble, отчет, обновяване, архив и решаване на проблеми.">
-<link rel="icon" href="../assets/tasktime.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css?v=202612061537">
+<link rel="icon" href="../assets/tasktime.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css?v=202612071127">
 <style>
 .guide{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:40px 20px 80px}
 .toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:14px}
@@ -38,7 +38,7 @@
 <main class="g">
 <a class="back" href="../">← Към сайта</a>
 <h1>Ръководство за TaskTime</h1>
-<p class="intro">Всичко стъпка по стъпка: от инсталирането до ежедневната работа, обновяването и решаването на проблеми. Версия 0.1.30.</p>
+<p class="intro">Всичко стъпка по стъпка: от инсталирането до ежедневната работа, обновяването и решаването на проблеми. Версия 0.1.31.</p>
 
 <section id="bg-req"><h2><span class="n">01</span>Какво ти трябва</h2>
 <ul>
@@ -111,7 +111,7 @@
 <p class="glead">Табът с Redstone получава цветна точка и надпис, а TaskTime пуска кратък сигнал.</p>
 <figure><img src="../assets/shots/tabs.png" alt="" style="max-width:620px"></figure>
 <div class="tbl"><table><tr><th></th><th>Кога</th><th>На таба</th><th>Звук</th><th>Спира</th></tr>
-<tr><td>🟢</td><td>нова задача, а не гледаш таба с Redstone</td><td>„New task“</td><td>1 сигнал</td><td>като се върнеш в таба</td></tr>
+<tr><td>🟢</td><td>нова задача, а не гледаш таба с Redstone (звукът може да е и „Винаги“ — Настройки)</td><td>„New task“</td><td>1 сигнал</td><td>като се върнеш в таба</td></tr>
 <tr><td>🟠</td><td>Redstone пита „Are you still active?“</td><td>„Not Active 13 sec.“</td><td>1 / сек.</td><td>когато прозорецът изчезне</td></tr>
 <tr><td>🔴</td><td>остават 5 секунди</td><td>„Not Active 4 sec.“</td><td>2 / сек.</td><td>когато прозорецът изчезне</td></tr></table></div>
 <h3>Известие в системата</h3>
@@ -172,7 +172,7 @@
 <section id="bg-settings"><h2><span class="n">11</span>Настройки</h2>
 <figure><img src="../assets/shots/dash-settings-bg.png" alt=""></figure>
 <div class="tbl"><table><tr><th>Раздел</th><th>Какво правиш</th></tr>
-<tr><td><b>Сигнал за нова задача</b></td><td>звук вкл./изкл., сила, „Пробвай звука“, известие в системата (виж „?“)</td></tr>
+<tr><td><b>Сигнал за нова задача</b></td><td>звук вкл./изкл.; <b>„Звук при нова задача“</b> — само когато не гледаш Redstone или винаги; сила, „Пробвай звука“, известие в системата (виж „?“)</td></tr>
 <tr><td><b>Подсказки</b></td><td>вкл./изкл. линиите при Post QA</td></tr>
 <tr><td><b>Лиги и типове задачи</b></td><td>добавяш нова лига, тип или страница, която не е задача. Ако TaskTime види непознат тип, предлага „Добави като тип“.</td></tr>
 <tr><td><b>Версия</b></td><td>инсталирана версия, „Провери сега“, стъпки за обновяване, „Отвори разширенията“</td></tr>
@@ -230,7 +230,7 @@
 <main class="g">
 <a class="back" href="../">← Back to site</a>
 <h1>TaskTime user guide</h1>
-<p class="intro">Everything step by step: installation, daily work, updating and troubleshooting. Version 0.1.30.</p>
+<p class="intro">Everything step by step: installation, daily work, updating and troubleshooting. Version 0.1.31.</p>
 
 <section id="en-req"><h2><span class="n">01</span>What you need</h2>
 <ul><li><b>Google Chrome</b> or <b>Opera</b> on a computer (Windows, macOS or Linux).</li><li>or <b>Firefox</b> (version 142 or newer) — one-click install, see “Installing in Firefox”.</li><li>Access to <b>Redstone</b> (<code>redstone.secondspectrum.com</code>) and <b>Ximble</b> (<code>app.ximble.com</code>).</li><li>Both sites open in the <b>same browser and profile</b> where TaskTime is installed.</li><li>About 2 minutes to install.</li></ul></section>
@@ -327,7 +327,7 @@
 <section id="en-settings"><h2><span class="n">11</span>Settings</h2>
 <figure><img src="../assets/shots/dash-settings-en.png" alt=""></figure>
 <div class="tbl"><table><tr><th>Section</th><th>What you do</th></tr>
-<tr><td><b>New task alert</b></td><td>sound on/off, volume, test, system notification</td></tr><tr><td><b>Tips</b></td><td>Post QA lines on/off</td></tr><tr><td><b>Leagues and task types</b></td><td>add a league, type or non-task page; unknown types are suggested</td></tr><tr><td><b>Version</b></td><td>installed version, Check now, update steps, Open extensions</td></tr><tr><td><b>Extension folder</b></td><td>save the folder path</td></tr><tr><td><b>Your data</b></td><td>download backup (JSON), restore from backup</td></tr></table></div></section>
+<tr><td><b>New task alert</b></td><td>sound on/off; <b>“Sound on a new task”</b> — only when you are not looking at Redstone, or always; volume, test, system notification</td></tr><tr><td><b>Tips</b></td><td>Post QA lines on/off</td></tr><tr><td><b>Leagues and task types</b></td><td>add a league, type or non-task page; unknown types are suggested</td></tr><tr><td><b>Version</b></td><td>installed version, Check now, update steps, Open extensions</td></tr><tr><td><b>Extension folder</b></td><td>save the folder path</td></tr><tr><td><b>Your data</b></td><td>download backup (JSON), restore from backup</td></tr></table></div></section>
 
 <section id="en-update"><h2><span class="n">12</span>Updating</h2>
 <ol class="gsteps"><li>Settings → <b>Check now</b> (also checked automatically a few times a day).</li><li><b>Download</b> the new ZIP.</li><li>Extract it <b>over the same folder</b> → <b>Replace</b>.</li><li>Open <code>chrome://extensions</code> / <code>opera://extensions</code>.</li><li>Press <b>↻ Reload</b> on TaskTime.<figure><img src="../assets/shots/guide/ext-3-reload.png" alt="" loading="lazy"><figcaption>The ↻ Reload button on the TaskTime card.</figcaption></figure></li><li><b>Reload</b> Redstone and Ximble (<kbd>F5</kbd>).</li><li>Check Settings → Version. Your records stay.</li></ol>

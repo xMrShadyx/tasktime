@@ -1,7 +1,7 @@
 /* Chrome/Opera run this as a service worker; Firefox loads core.js + background.js as background scripts. */
 const ext=globalThis.browser??globalThis.chrome;
 if(typeof TaskTime==='undefined'&&typeof importScripts==='function')importScripts('core.js');
-const BUILD='0.1.30'; // replaced by scripts/package-extension.py; tells the report which background code is really running
+const BUILD='0.1.31'; // replaced by scripts/package-extension.py; tells the report which background code is really running
 let queue=Promise.resolve();
 const read=async()=> (await ext.storage.local.get('tasktime')).tasktime||TaskTime.fresh();
 async function badge(s){
@@ -80,7 +80,7 @@ let notifyListening=false;
 function listenNotifications(){if(notifyListening||!ext.notifications)return;notifyListening=true;ext.notifications.onClicked.addListener(async id=>{if(id!=='tasktime-new-task'||!notifyTab)return;try{await ext.tabs.update(notifyTab.id,{active:true});await ext.windows.update(notifyTab.windowId,{focused:true})}catch{}ext.notifications.clear(id)})}
 listenNotifications();ext.permissions.onAdded.addListener(listenNotifications);
 async function newTaskAlert(tab,s){
- const cfg=TaskTime.alertSettings(s);if(await tabFocused(tab.id)!==false)return;
+ const cfg=TaskTime.alertSettings(s);if(await tabFocused(tab.id)!==false){if(cfg.always&&cfg.sound)await beep(cfg.volume,tab.id);return}
  await ext.tabs.sendMessage(tab.id,{kind:'stage-green'}).catch(()=>{});
  if(cfg.sound)await beep(cfg.volume,tab.id);
  if(cfg.notify)await notifyNewTask(tab,s,s.tasks.find(t=>t.key===s.active)).catch(console.warn);
