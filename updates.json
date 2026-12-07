@@ -9,6 +9,10 @@
         {
           "version": "0.1.29",
           "update_link": "https://xmrshadyx.github.io/tasktime/downloads/tasktime-firefox-0.1.29.xpi"
+        },
+        {
+          "version": "0.1.32",
+          "update_link": "https://xmrshadyx.github.io/tasktime/downloads/tasktime-firefox-0.1.32.xpi"
         }
       ]
     }

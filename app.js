@@ -77,7 +77,7 @@ faq:[['How does TaskTime get my schedule?','Open My Schedule in Ximble. Use Week
 finH:'Calm work. Not a single missed task.',finP:'Installation takes a minute.',
 foot:'TaskTime · not affiliated with Google, Opera, Second Spectrum or Ximble.',lb:'Close'}};
 const OPVERSION='0.1.32';
-const FXVERSION='0.1.29';
+const FXVERSION='0.1.32';
 const browsers=[['Chrome','Google Chrome','chrome'],['Opera','Opera','opera'],['Firefox','Firefox','firefox']];
 function render(lang){const t=T[lang]||T.bg;document.documentElement.lang=lang;document.title=lang==='bg'?'TaskTime — никога не пропускай задача':'TaskTime — never miss a task';
  document.getElementById('nav').innerHTML=t.nav.map(([id,l])=>`<a href="${id.includes('/')?id:'#'+id}">${l}</a>`).join('');
