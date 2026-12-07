@@ -1,6 +1,6 @@
 <!doctype html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TaskTime — Ръководство</title><meta name="description" content="Пълно ръководство за TaskTime: инсталиране, първоначална настройка, работа през смяната, сигнали, Post QA, график от Ximble, отчет, обновяване, архив и решаване на проблеми.">
-<link rel="icon" href="../assets/tasktime.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css?v=202612071127">
+<link rel="icon" href="../assets/tasktime.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css?v=202612071134">
 <style>
 .guide{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;max-width:1160px;margin:0 auto;padding:40px 20px 80px}
 .toc{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:14px}
@@ -62,7 +62,9 @@
 <li><b>Презареди</b> отворените табове с Redstone и Ximble (<kbd>F5</kbd>). Готово.</li>
 </ol>
 <div class="tip">Ако браузърът при стартиране покаже „Disable developer mode extensions“ — натисни <b>Cancel / Отказ</b>. Това е нормално за добавки, заредени от папка.</div>
-<h3>Инсталиране във Firefox</h3><p>Във Firefox TaskTime е подписан от Mozilla и се инсталира с един клик — без папка и без Developer mode.</p>
+<h3>Инсталиране в Opera (с един клик)</h3><p>За Opera има подписан пакет, който се инсталира от сайта и се обновява сам — без папка и Developer mode.</p>
+<ol class="gsteps"><li>Отвори <a href="../#install">сайта</a> в <b>Opera</b> и натисни <b>„Добави“</b> до Opera.</li><li>Opera показва, че добавката не е от каталога ѝ — натисни <b>Install / Инсталирай</b> (ако първо пише „Go“, натисни го и после „Install“).</li><li>Потвърди <b>Yes, install</b>.</li><li>Презареди Redstone и Ximble (<kbd>F5</kbd>).</li></ol>
+<div class="danger"><b>Ако вече имаш TaskTime в Opera, зареден от папка:</b> новата е отделна добавка и не вижда старите записи. 1) В старата: Настройки → <b>„Свали архив (JSON)“</b>. 2) Инсталирай новата от сайта. 3) В новата: Настройки → <b>„Възстанови от архив“</b>. 4) Едва тогава премахни старата от <code>opera://extensions</code>.</div><h3>Инсталиране във Firefox</h3><p>Във Firefox TaskTime е подписан от Mozilla и се инсталира с един клик — без папка и без Developer mode.</p>
 <ol class="gsteps"><li>Отвори <a href="../#install">сайта</a> във <b>Firefox</b> и натисни <b>„Добави“</b> до Firefox.</li><li>Firefox показва „Firefox prevented this site from asking you to install software“ — натисни <b>Allow / Разреши</b>.</li><li>Firefox пита „Add TaskTime?“ и показва разрешенията (Redstone и Ximble) — натисни <b>Add / Добави</b>.</li><li>Закачи иконката: натисни иконката-пъзел в лентата → ⚙ до TaskTime → <b>Pin to Toolbar</b>.</li><li><b>Презареди</b> табовете с Redstone и Ximble (<kbd>F5</kbd>). Готово.</li></ol>
 <div class="note2">Ако Firefox е поискал разрешение за сайтовете и си го отказал: <code>about:addons</code> → TaskTime → раздел <b>Permissions</b> → разреши Redstone и Ximble.</div>
 </section>
@@ -192,7 +194,7 @@
 <li>Провери: Настройки → Версия показва новата версия, а ↑ го няма. Записите остават.</li>
 </ol>
 <div class="tip">Ако забравиш стъпка 5, отчетът показва лента <b>„Довърши обновяването“</b> с бутон към страницата с разширения.</div>
-<div class="danger">Не премахвай добавката и не я зареждай от нова папка при обновяване — така се губят записите.</div><h3>Обновяване във Firefox</h3><ol class="gsteps"><li>Firefox проверява и инсталира новите версии <b>сам</b> — не е нужно да правиш нищо.</li><li>За да стане веднага: <code>about:addons</code> → ⚙ (горе) → <b>„Check for Updates“</b>.</li></ol><p class="note2">Версията за Firefox се подписва от Mozilla отделно, затова понякога излиза малко след тази за Chrome.</p>
+<div class="danger">Не премахвай добавката и не я зареждай от нова папка при обновяване — така се губят записите.</div><h3>Обновяване в Opera (инсталирана от сайта)</h3><p>Opera проверява за нова версия и я инсталира сама. За веднага: <code>opera://extensions</code> → <b>Developer mode</b> → <b>Update</b>.</p><h3>Обновяване във Firefox</h3><ol class="gsteps"><li>Firefox проверява и инсталира новите версии <b>сам</b> — не е нужно да правиш нищо.</li><li>За да стане веднага: <code>about:addons</code> → ⚙ (горе) → <b>„Check for Updates“</b>.</li></ol><p class="note2">Версията за Firefox се подписва от Mozilla отделно, затова понякога излиза малко след тази за Chrome.</p>
 </section>
 
 <section id="bg-backup"><h2><span class="n">13</span>Архив и преместване</h2>
@@ -249,7 +251,9 @@
 <li><b>Reload</b> any open Redstone and Ximble tabs (<kbd>F5</kbd>). Done.</li>
 </ol>
 <div class="tip">If the browser shows “Disable developer mode extensions” at start-up, click <b>Cancel</b>. This is normal for extensions loaded from a folder.</div>
-<h3>Installing in Firefox</h3><p>In Firefox TaskTime is signed by Mozilla and installs with one click — no folder, no Developer mode.</p>
+<h3>Installing in Opera (one click)</h3><p>Opera has a signed package that installs from the site and updates itself — no folder, no Developer mode.</p>
+<ol class="gsteps"><li>Open the <a href="../#install">site</a> in <b>Opera</b> and click <b>“Add”</b> next to Opera.</li><li>Opera says the extension is not from its catalogue — click <b>Install</b> (if it first says “Go”, click it, then “Install”).</li><li>Confirm <b>Yes, install</b>.</li><li>Reload Redstone and Ximble (<kbd>F5</kbd>).</li></ol>
+<div class="danger"><b>If you already have TaskTime in Opera loaded from a folder:</b> the new one is a separate extension and does not see the old records. 1) In the old one: Settings → <b>“Download backup (JSON)”</b>. 2) Install the new one from the site. 3) In the new one: Settings → <b>“Restore from backup”</b>. 4) Only then remove the old one from <code>opera://extensions</code>.</div><h3>Installing in Firefox</h3><p>In Firefox TaskTime is signed by Mozilla and installs with one click — no folder, no Developer mode.</p>
 <ol class="gsteps"><li>Open the <a href="../#install">site</a> in <b>Firefox</b> and click <b>“Add”</b> next to Firefox.</li><li>Firefox says it prevented the site from installing software — click <b>Allow</b>.</li><li>Firefox asks “Add TaskTime?” and lists the permissions (Redstone and Ximble) — click <b>Add</b>.</li><li>Pin the icon: puzzle icon in the toolbar → ⚙ next to TaskTime → <b>Pin to Toolbar</b>.</li><li><b>Reload</b> Redstone and Ximble (<kbd>F5</kbd>). Done.</li></ol>
 <div class="note2">If you declined the site permissions: <code>about:addons</code> → TaskTime → <b>Permissions</b> → allow Redstone and Ximble.</div>
 </section>
@@ -331,7 +335,7 @@
 
 <section id="en-update"><h2><span class="n">12</span>Updating</h2>
 <ol class="gsteps"><li>Settings → <b>Check now</b> (also checked automatically a few times a day).</li><li><b>Download</b> the new ZIP.</li><li>Extract it <b>over the same folder</b> → <b>Replace</b>.</li><li>Open <code>chrome://extensions</code> / <code>opera://extensions</code>.</li><li>Press <b>↻ Reload</b> on TaskTime.<figure><img src="../assets/shots/guide/ext-3-reload.png" alt="" loading="lazy"><figcaption>The ↻ Reload button on the TaskTime card.</figcaption></figure></li><li><b>Reload</b> Redstone and Ximble (<kbd>F5</kbd>).</li><li>Check Settings → Version. Your records stay.</li></ol>
-<div class="tip">Forgot step 5? The report shows a <b>“Finish updating”</b> bar.</div><h3>Updating in Firefox</h3><ol class="gsteps"><li>Firefox checks for and installs new versions <b>by itself</b> — nothing to do.</li><li>To do it now: <code>about:addons</code> → ⚙ (top) → <b>“Check for Updates”</b>.</li></ol><p class="note2">The Firefox version is signed by Mozilla separately, so it may arrive shortly after the Chrome one.</p></section>
+<div class="tip">Forgot step 5? The report shows a <b>“Finish updating”</b> bar.</div><h3>Updating in Opera (installed from the site)</h3><p>Opera checks for and installs new versions by itself. To do it now: <code>opera://extensions</code> → <b>Developer mode</b> → <b>Update</b>.</p><h3>Updating in Firefox</h3><ol class="gsteps"><li>Firefox checks for and installs new versions <b>by itself</b> — nothing to do.</li><li>To do it now: <code>about:addons</code> → ⚙ (top) → <b>“Check for Updates”</b>.</li></ol><p class="note2">The Firefox version is signed by Mozilla separately, so it may arrive shortly after the Chrome one.</p></section>
 
 <section id="en-backup"><h2><span class="n">13</span>Backup and moving</h2>
 <ol class="gsteps"><li>Settings → Your data → <b>Download backup (JSON)</b>.</li><li>Install TaskTime in the new place (section 2).</li><li>Settings → <b>Restore from backup</b> → choose the file → confirm.</li></ol></section>
