@@ -1,14 +1,14 @@
 [
   {
     "browser": "Chrome",
-    "file": "tasktime-chrome-0.1.30.zip",
-    "bytes": 57092,
-    "sha256": "76319e643513fea2c8d60004d2d812438459bd98a77418fc26c505ab56461be9"
+    "file": "tasktime-chrome-0.1.31.zip",
+    "bytes": 57276,
+    "sha256": "0fa6dd93d3ca898a5ff73f67b68cb071a5a66118f00c71a4ee0b9a080dcf8c2d"
   },
   {
     "browser": "Opera",
-    "file": "tasktime-opera-0.1.30.zip",
-    "bytes": 57094,
-    "sha256": "09199c2201ba9640ed51a742915f4c90deab0849b0fc612a2c30f20ef9f26bea"
+    "file": "tasktime-opera-0.1.31.zip",
+    "bytes": 57277,
+    "sha256": "fcd19e77f443f87411da59cbdbbda7cb372c6f4b78272cc0a16e27c144cf40a4"
   }
 ]
